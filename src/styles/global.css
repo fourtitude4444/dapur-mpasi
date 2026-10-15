@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-brand-cream-50 text-slate-800 transition-colors duration-300 antialiased;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fredoka', 'Outfit', sans-serif;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+  /* Playful button style */
+  .btn-playful {
+    @apply inline-flex items-center justify-center font-display font-semibold px-6 py-3.5 rounded-full transition-all duration-200 transform active:translate-y-1 select-none text-base;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-brand-orange to-brand-coral text-white shadow-playful-colored hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-brand-yellow text-slate-900 shadow-playful-yellow hover:bg-yellow-400 hover:-translate-y-0.5;
+  }
+
+  .btn-teal {
+    @apply bg-brand-teal text-white shadow-playful-teal hover:bg-teal-600 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply border-2 border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white dark:border-brand-orange-light dark:text-brand-orange-light;
+  }
+
+  /* Playful card with colorful border & soft shadow */
+  .card-playful {
+    @apply bg-white dark:bg-slate-900 rounded-3xl border-2 border-slate-100 dark:border-slate-800 transition-all duration-300 hover:shadow-playful-card hover:-translate-y-1.5;
+  }
+
+  /* Badge styling */
+  .badge-tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-display font-semibold transition-transform duration-150;
+  }
+
+  /* Decorative wavy background */
+  .wave-divider {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .wave-divider svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FEF3C7;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #FB923C;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F97316;
+}

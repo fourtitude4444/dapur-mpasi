@@ -1,0 +1,93 @@
+---
+import type { BlogPost } from '../lib/notion';
+
+export interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+
+// Format tanggal ke Bahasa Indonesia (Contoh: 15 Oktober 2026)
+const formattedDate = new Date(post.date).toLocaleDateString('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+// Helper warna tag yang ceria
+const getTagColor = (tag: string) => {
+  if (tag.includes('6 Bulan')) return 'bg-brand-orange-light text-brand-orange-dark';
+  if (tag.includes('9 Bulan')) return 'bg-brand-yellow-light text-amber-900';
+  if (tag.includes('12+ Bulan')) return 'bg-brand-coral-light text-brand-coral-dark';
+  if (tag.includes('Nutrisi')) return 'bg-brand-teal-light text-brand-teal-dark';
+  return 'bg-brand-purple-light text-brand-purple-dark';
+};
+---
+
+<article class="card-playful group flex flex-col h-full overflow-hidden">
+  
+  <!-- Cover Image Container -->
+  <div class="relative overflow-hidden aspect-[16/10] bg-slate-100 dark:bg-slate-800">
+    <img
+      src={post.coverImage}
+      alt={`${post.title} - DAPUR MPASI`}
+      loading="lazy"
+      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+    
+    <!-- Floating Tag & Reading Time Badges -->
+    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+      {post.tags.slice(0, 2).map((tag) => (
+        <span class={`badge-tag shadow-sm ${getTagColor(tag)}`}>
+          {tag}
+        </span>
+      ))}
+    </div>
+
+    <div class="absolute bottom-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-display font-medium text-slate-700 dark:text-slate-200 shadow-sm flex items-center space-x-1">
+      <span>⏱️</span>
+      <span>{post.readingTime}</span>
+    </div>
+  </div>
+
+  <!-- Content Details -->
+  <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+    
+    <div class="space-y-2.5">
+      <!-- Date & Author -->
+      <div class="flex items-center text-xs text-slate-500 dark:text-slate-400 space-x-2">
+        <span>📅 {formattedDate}</span>
+        <span>•</span>
+        <span class="truncate">✍️ {post.author}</span>
+      </div>
+
+      <!-- Article Title -->
+      <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-snug group-hover:text-brand-orange transition-colors line-clamp-2">
+        <a href={`/blog/${post.slug}`} class="focus:outline-none">
+          {post.title}
+        </a>
+      </h3>
+
+      <!-- Excerpt -->
+      <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
+        {post.excerpt}
+      </p>
+    </div>
+
+    <!-- Read More Button Link -->
+    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+      <a
+        href={`/blog/${post.slug}`}
+        class="inline-flex items-center text-sm font-display font-bold text-brand-orange hover:text-brand-orange-dark transition-all group-hover:translate-x-1"
+      >
+        <span>Baca Resep Selengkapnya</span>
+        <svg class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+      <span class="text-lg opacity-0 group-hover:opacity-100 transition-opacity">🥣</span>
+    </div>
+
+  </div>
+
+</article>

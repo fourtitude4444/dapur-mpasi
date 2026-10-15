@@ -1,0 +1,123 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="relative bg-white dark:bg-slate-900 border-t-2 border-brand-orange-light/30 dark:border-slate-800 transition-colors">
+  
+  <!-- Wave Top Accent -->
+  <div class="h-3 w-full bg-gradient-to-r from-brand-yellow via-brand-orange to-brand-coral"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      
+      <!-- Brand & Mission (2 cols) -->
+      <div class="lg:col-span-2 space-y-4">
+        <a href="/" class="inline-flex items-center space-x-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-orange to-brand-yellow flex items-center justify-center shadow-md">
+            <span class="text-2xl" role="img" aria-label="Mangkuk MPASI">🥣</span>
+          </div>
+          <span class="font-display font-bold text-2xl tracking-tight text-slate-800 dark:text-white">
+            DAPUR<span class="text-brand-orange ml-1">MPASI</span>
+          </span>
+        </a>
+        
+        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed max-w-sm">
+          Sahabat terpercaya orang tua baru dalam menyiapkan Makanan Pendamping ASI (MPASI) yang lezat, higienis, bergizi seimbang, dan anti-stunting sesuai rekomendasi IDAI & WHO.
+        </p>
+
+        <!-- Social Badges -->
+        <div class="flex items-center space-x-3 pt-2">
+          <span class="text-xs font-display font-semibold text-slate-500 uppercase tracking-wider">Komunitas:</span>
+          <span class="badge-tag bg-brand-orange-light/50 text-brand-orange-dark">📸 Instagram</span>
+          <span class="badge-tag bg-brand-teal-light/50 text-brand-teal-dark">💬 WhatsApp</span>
+          <span class="badge-tag bg-brand-yellow-light/50 text-brand-yellow-dark">🎵 TikTok</span>
+        </div>
+      </div>
+
+      <!-- Kategori Menu MPASI -->
+      <div>
+        <h3 class="font-display font-bold text-slate-900 dark:text-white text-base mb-4 flex items-center">
+          <span class="w-2 h-2 rounded-full bg-brand-orange mr-2"></span>
+          Kategori Menu
+        </h3>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+          <li>
+            <a href="/blog?tag=MPASI 6 Bulan" class="hover:text-brand-orange transition-colors">
+              MPASI 6 Bulan (Puree)
+            </a>
+          </li>
+          <li>
+            <a href="/blog?tag=MPASI 9 Bulan" class="hover:text-brand-orange transition-colors">
+              MPASI 9 Bulan (Cincang)
+            </a>
+          </li>
+          <li>
+            <a href="/blog?tag=MPASI 12+ Bulan" class="hover:text-brand-orange transition-colors">
+              MPASI 12+ Bulan (Menu Meja)
+            </a>
+          </li>
+          <li>
+            <a href="/blog?tag=Nutrisi Bayi" class="hover:text-brand-orange transition-colors">
+              Nutrisi Pencegah Stunting
+            </a>
+          </li>
+          <li>
+            <a href="/blog?tag=Tips MPASI" class="hover:text-brand-orange transition-colors">
+              Tips Mengatasi Bayi GTM
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Navigasi Cepat -->
+      <div>
+        <h3 class="font-display font-bold text-slate-900 dark:text-white text-base mb-4 flex items-center">
+          <span class="w-2 h-2 rounded-full bg-brand-teal mr-2"></span>
+          Informasi Utama
+        </h3>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="/" class="hover:text-brand-orange transition-colors">Beranda</a></li>
+          <li><a href="/blog" class="hover:text-brand-orange transition-colors">Daftar Menu & Resep</a></li>
+          <li><a href="/panduan" class="hover:text-brand-orange transition-colors">Panduan Tekstur & Jadwal</a></li>
+          <li><a href="/about" class="hover:text-brand-orange transition-colors">Tentang Ahli Gizi Kami</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter Box -->
+      <div class="space-y-3">
+        <h3 class="font-display font-bold text-slate-900 dark:text-white text-base mb-2 flex items-center">
+          <span class="w-2 h-2 rounded-full bg-brand-coral mr-2"></span>
+          Menu Mingguan Gratis
+        </h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400">
+          Dapatkan panduan menu harian dan tips MPASI langsung ke email Bunda setiap hari Senin!
+        </p>
+        <form class="space-y-2" onsubmit="event.preventDefault(); alert('Terima kasih Bunda! Jadwal menu mingguan akan segera dikirimkan.');">
+          <input
+            type="email"
+            placeholder="Masukkan email Bunda..."
+            required
+            class="w-full px-4 py-2 text-sm rounded-xl bg-brand-cream-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-brand-orange text-slate-800 dark:text-slate-100"
+          />
+          <button
+            type="submit"
+            class="w-full btn-playful btn-primary text-xs py-2.5 shadow-none"
+          >
+            Daftar Gratis 💌
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Divider & Disclaimer -->
+    <div class="mt-12 pt-8 border-t border-slate-100 dark:border-slate-800 text-center space-y-3">
+      <p class="text-xs text-slate-500 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        <strong>Disclaimer Medis:</strong> Informasi resep dan edukasi di DAPUR MPASI disusun sebagai referensi panduan gizi umum berdasarkan anjuran IDAI & WHO. Konsultasikan dengan dokter spesialis anak (Sp.A) jika si kecil memiliki riwayat alergi khusus, kondisi prematuritas, atau indikasi medis tertentu.
+      </p>
+      <p class="text-xs font-display font-medium text-slate-600 dark:text-slate-400">
+        © {currentYear} <strong>DAPUR MPASI</strong>. Seluruh hak cipta dilindungi undang-undang. Dibuat dengan cinta untuk masa depan buah hati Indonesia. 🇮🇩
+      </p>
+    </div>
+  </div>
+</footer>

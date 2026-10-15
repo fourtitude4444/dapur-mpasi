@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbItems = [
+  { name: 'Tentang Kami', url: '/about' }
+];
+
+const pageDescription = 'Tentang DAPUR MPASI: Misi kami mendampingi orang tua baru menyiapkan Makanan Pendamping ASI yang sehat, bernutrisi tinggi, dan anti-stunting.';
+---
+
+<Layout
+  title="Tentang DAPUR MPASI | Sahabat MPASI Sehat & Bergizi untuk Bayi"
+  description={pageDescription}
+  type="website"
+  breadcrumbs={breadcrumbItems}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <!-- Hero Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <span class="badge-tag bg-brand-coral-light text-brand-coral-dark">
+        ❤️ Misi & Visi Kami
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-white leading-tight">
+        Mendampingi Setiap Sendok Pertama dengan <span class="text-brand-orange">Cinta & Gizi Terbaik</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        <strong>DAPUR MPASI</strong> lahir dari keresahan ribuan orang tua baru yang bingung menghadapi fase MPASI: mulai dari mitos seputar makanan bayi, kekhawatiran stunting, hingga drama Gerakan Tutup Mulut (GTM).
+      </p>
+    </div>
+
+    <!-- 3 Core Pillars -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+      <div class="card-playful p-6 text-center space-y-3">
+        <div class="text-4xl mb-2">🔬</div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Berbasis Sains & Medis</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Semua panduan mengacu pada rekomendasi resmi Ikatan Dokter Anak Indonesia (IDAI) dan World Health Organization (WHO).
+        </p>
+      </div>
+
+      <div class="card-playful p-6 text-center space-y-3">
+        <div class="text-4xl mb-2">🥕</div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Bahan Lokal Terjangkau</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          MPASI bergizi tidak harus mahal. Kami mengutamakan bahan lokal seperti hati ayam, telur, dan ikan kembung yang kaya nutrisi.
+        </p>
+      </div>
+
+      <div class="card-playful p-6 text-center space-y-3">
+        <div class="text-4xl mb-2">🤱</div>
+        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Bebas Stress & Menyenangkan</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Makan adalah proses belajar. Kami berbagi tips praktis menciptakan suasana makan yang bahagia bagi bayi dan orang tua.
+        </p>
+      </div>
+    </div>
+
+    <!-- Editorial Team & Reviewer -->
+    <div class="card-playful p-8 sm:p-12 mb-16 bg-gradient-to-r from-brand-yellow-light/30 via-white to-brand-orange-light/30 dark:from-slate-900 dark:to-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 text-center">
+          <div class="w-36 h-36 rounded-full bg-gradient-to-tr from-brand-orange to-brand-yellow mx-auto p-1.5 shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1594824813593-3d0fa87b5a5b?auto=format&fit=crop&w=400&q=80"
+              alt="Tim Ahli Gizi Dapur MPASI"
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+          <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-4">dr. Alika Pratiwi, Sp.A</h4>
+          <p class="text-xs text-brand-orange-dark font-medium">Konsultan Dokter Spesialis Anak</p>
+        </div>
+        
+        <div class="md:col-span-8 space-y-4">
+          <span class="badge-tag bg-brand-teal-light text-brand-teal-dark">Tim Medis & Redaksi</span>
+          <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white">
+            Dedikasi untuk Generasi Bebas Stunting
+          </h3>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            "Nutrisi di 1000 hari pertama kehidupan sangat menentukan kecerdasan kognitif dan daya tahan tubuh anak di masa depan. Misi kami di DAPUR MPASI adalah memastikan setiap keluarga memiliki akses ke informasi menu bergizi yang tepat dan mudah dieksekusi di rumah."
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Box -->
+    <div class="text-center p-10 rounded-4xl bg-brand-orange text-white space-y-4">
+      <h3 class="text-2xl sm:text-3xl font-display font-bold">
+        Ingin Bergabung dengan Komunitas Orang Tua MPASI?
+      </h3>
+      <p class="text-white/90 text-sm max-w-xl mx-auto">
+        Tanyakan seputar menu harian dan diskusikan pengalaman MPASI bersama ribuan Ayah dan Bunda lainnya.
+      </p>
+      <a
+        href="/blog"
+        class="btn-playful bg-white text-brand-orange-dark font-bold py-3.5 px-8 shadow-md hover:bg-brand-cream-100"
+      >
+        <span>Yuk, Siapkan MPASI Sehat!</span>
+        <span class="ml-2">🥣</span>
+      </a>
+    </div>
+
+  </div>
+</Layout>

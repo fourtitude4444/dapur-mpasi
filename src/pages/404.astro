@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="404: Halaman Menu Tidak Ditemukan | DAPUR MPASI"
+  description="Maaf, resep atau halaman MPASI yang Bunda cari tidak ditemukan atau telah dipindahkan."
+>
+  <div class="max-w-2xl mx-auto px-4 py-24 text-center space-y-6">
+    <div class="w-24 h-24 rounded-full bg-brand-orange-light flex items-center justify-center text-5xl mx-auto shadow-md">
+      🥣
+    </div>
+    <span class="badge-tag bg-brand-coral-light text-brand-coral-dark text-sm">
+      Error 404
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
+      Wah, Menunya Belum Ada di Dapur!
+    </h1>
+    <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+      Halaman atau resep yang Bunda cari mungkin sudah dipindahkan atau sedang dalam proses penyusunan oleh tim ahli gizi kami.
+    </p>
+    <div class="pt-4 flex items-center justify-center gap-4">
+      <a href="/" class="btn-playful btn-primary py-3.5 px-6">
+        <span>Kembali ke Beranda</span>
+        <span class="ml-2">🏠</span>
+      </a>
+      <a href="/blog" class="btn-playful btn-secondary py-3.5 px-6">
+        <span>Cari Resep Lain</span>
+        <span class="ml-2">🔍</span>
+      </a>
+    </div>
+  </div>
+</Layout>

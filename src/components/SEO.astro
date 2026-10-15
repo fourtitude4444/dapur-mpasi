@@ -1,0 +1,129 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+  author?: string;
+  datePublished?: string;
+  dateModified?: string;
+  tags?: string[];
+  breadcrumbs?: Array<{ name: string; url: string }>;
+}
+
+const {
+  title = 'DAPUR MPASI: Menu MPASI Sehat dan Bergizi untuk Bayi',
+  description = 'Kumpulan menu MPASI sehat, bergizi, dan anti-stunting untuk bayi 6-24 bulan. Panduan lengkap tekstur, jadwal makan, dan resep praktis rekomendasi dokter anak.',
+  image = 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80',
+  canonical = Astro.url.href,
+  type = 'website',
+  author = 'Tim Ahli Gizi Dapur MPASI',
+  datePublished,
+  dateModified = datePublished,
+  tags = [],
+  breadcrumbs = [],
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://dapur-mpasi.vercel.app';
+const fullTitle = title.includes('DAPUR MPASI') ? title : `${title} | DAPUR MPASI`;
+const cleanDescription = description.length > 160 ? description.slice(0, 157) + '...' : description;
+const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+
+// Schema.org Organization
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'DAPUR MPASI',
+  url: siteUrl,
+  logo: `${siteUrl}/favicon.svg`,
+  description: 'Portal panduan dan resep MPASI sehat bergizi untuk orang tua yang baru mempunyai bayi.',
+  sameAs: [
+    'https://instagram.com/dapurmpasi',
+    'https://tiktok.com/@dapurmpasi',
+  ],
+};
+
+// Schema.org Breadcrumbs
+const breadcrumbSchema = breadcrumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`,
+  })),
+} : null;
+
+// Schema.org Article (khusus untuk type article)
+const articleSchema = type === 'article' ? {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonical,
+  },
+  headline: title,
+  description: cleanDescription,
+  image: [ogImage],
+  datePublished: datePublished || new Date().toISOString(),
+  dateModified: dateModified || new Date().toISOString(),
+  author: {
+    '@type': 'Person',
+    name: author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'DAPUR MPASI',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}/favicon.svg`,
+    },
+  },
+  keywords: tags.join(', '),
+} : null;
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={canonical} />
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={cleanDescription} />
+<meta name="author" content={author} />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+<!-- Google Fonts Preconnect & Optimization -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={cleanDescription} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:site_name" content="DAPUR MPASI" />
+<meta property="og:locale" content="id_ID" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonical} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={cleanDescription} />
+<meta name="twitter:image" content={ogImage} />
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+{breadcrumbSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}
+{articleSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+)}

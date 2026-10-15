@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap Index DAPUR MPASI
+Sitemap: https://dapur-mpasi.vercel.app/sitemap-index.xml

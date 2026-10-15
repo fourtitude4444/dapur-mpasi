@@ -1,0 +1,134 @@
+---
+export interface Props {
+  blocks: any[];
+  postTitle?: string;
+}
+
+const { blocks = [], postTitle = 'Menu MPASI Sehat' } = Astro.props;
+---
+
+<div class="prose-playful space-y-6 text-slate-800 dark:text-slate-200 leading-relaxed">
+  {blocks.map((block) => {
+    const { type, text, url, caption, icon } = block;
+
+    // Heading 1 / Title section
+    if (type === 'heading_1') {
+      return (
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-8 mb-4 border-b-2 border-brand-orange-light/50 pb-2">
+          {text}
+        </h2>
+      );
+    }
+
+    // Heading 2
+    if (type === 'heading_2') {
+      return (
+        <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white mt-8 mb-3 flex items-center">
+          <span class="w-3 h-3 rounded-full bg-brand-orange mr-2.5 flex-shrink-0"></span>
+          <span>{text}</span>
+        </h2>
+      );
+    }
+
+    // Heading 3
+    if (type === 'heading_3') {
+      return (
+        <h3 class="text-lg sm:text-xl font-display font-semibold text-slate-900 dark:text-white mt-6 mb-2 text-brand-teal">
+          {text}
+        </h3>
+      );
+    }
+
+    // Paragraph
+    if (type === 'paragraph') {
+      return (
+        <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+          {text}
+        </p>
+      );
+    }
+
+    // Bulleted list item
+    if (type === 'bulleted_list_item') {
+      return (
+        <li class="flex items-start space-x-3 text-base text-slate-700 dark:text-slate-300 ml-2">
+          <span class="text-brand-orange text-lg leading-none mt-1">🥕</span>
+          <span class="flex-1">{text}</span>
+        </li>
+      );
+    }
+
+    // Numbered list item
+    if (type === 'numbered_list_item') {
+      return (
+        <li class="flex items-start space-x-3 text-base text-slate-700 dark:text-slate-300 ml-2">
+          <span class="font-display font-bold text-brand-coral bg-brand-coral-light/60 px-2 py-0.5 rounded-lg text-xs mt-0.5">
+            ✓
+          </span>
+          <span class="flex-1">{text}</span>
+        </li>
+      );
+    }
+
+    // Quote
+    if (type === 'quote') {
+      return (
+        <blockquote class="p-5 rounded-3xl bg-brand-cream-100 dark:bg-slate-800/80 border-l-4 border-brand-orange text-slate-800 dark:text-slate-200 italic font-medium my-6 shadow-sm">
+          <p class="text-base sm:text-lg">"{text}"</p>
+        </blockquote>
+      );
+    }
+
+    // Callout box with playful emoji
+    if (type === 'callout') {
+      return (
+        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-brand-yellow-light/40 to-brand-orange-light/40 dark:from-slate-800 dark:to-slate-800/80 border-2 border-brand-yellow/50 dark:border-slate-700 my-6 shadow-sm flex items-start space-x-4">
+          <div class="text-3xl flex-shrink-0 p-2 bg-white dark:bg-slate-700 rounded-2xl shadow-sm">
+            {icon || '🥣'}
+          </div>
+          <div class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed">
+            {text}
+          </div>
+        </div>
+      );
+    }
+
+    // Image with lazy loading and alt text from caption
+    if (type === 'image') {
+      const altText = caption ? `${caption} - DAPUR MPASI` : `${postTitle} - DAPUR MPASI`;
+      return (
+        <figure class="my-8 rounded-3xl overflow-hidden shadow-lg border-2 border-slate-100 dark:border-slate-800">
+          <img
+            src={url}
+            alt={altText}
+            loading="lazy"
+            class="w-full max-h-[500px] object-cover"
+          />
+          {caption && (
+            <figcaption class="p-3 text-center text-xs font-display text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+              📸 {caption}
+            </figcaption>
+          )}
+        </figure>
+      );
+    }
+
+    // Code block
+    if (type === 'code') {
+      return (
+        <pre class="p-4 rounded-2xl bg-slate-900 text-slate-100 text-sm overflow-x-auto my-4 font-mono">
+          <code>{text}</code>
+        </pre>
+      );
+    }
+
+    // Divider
+    if (type === 'divider') {
+      return (
+        <hr class="my-8 border-t-2 border-dashed border-brand-orange-light/50 dark:border-slate-800" />
+      );
+    }
+
+    return null;
+  })}
+</div>

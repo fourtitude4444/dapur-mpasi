@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbItems = [
+  { name: 'Panduan MPASI Lengkap', url: '/panduan' }
+];
+
+const pageDescription = 'Panduan lengkap MPASI menurut IDAI & WHO: tahapan tekstur 6-24 bulan, aturan makan (feeding rules), porsi ideal, dan cara mengatasi bayi GTM.';
+---
+
+<Layout
+  title="Panduan Lengkap MPASI Bayi 6-24 Bulan (Tekstur, Porsi & Jadwal) | DAPUR MPASI"
+  description={pageDescription}
+  type="website"
+  breadcrumbs={breadcrumbItems}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <!-- Header Section -->
+    <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+      <span class="badge-tag bg-brand-yellow-light text-amber-900">
+        📚 Pedoman Resmi IDAI & WHO
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-slate-900 dark:text-white leading-tight">
+        Panduan Lengkap <span class="text-brand-orange">Tahapan MPASI</span> Bayi
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+        Pelajari kenaikan tekstur bertahap, porsi harian, frekuensi makan, dan feeding rules agar momen makan bayi selalu menyenangkan.
+      </p>
+    </div>
+
+    <!-- Stage Comparison Cards -->
+    <div class="space-y-8 mb-16">
+      
+      <!-- Tahap 1: 6-8 Bulan -->
+      <div class="card-playful p-6 sm:p-8 border-l-8 border-l-brand-orange">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-12 h-12 rounded-2xl bg-brand-orange-light flex items-center justify-center text-2xl">🥣</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+                Fase Awal: Usia 6 - 8 Bulan
+              </h2>
+              <p class="text-xs text-brand-orange font-semibold">Tekstur: Puree / Lumat Halus & Kental</p>
+            </div>
+          </div>
+          <span class="badge-tag bg-brand-orange-light text-brand-orange-dark self-start sm:self-auto">
+            2-3 Kali Makan Utama + 1-2 Kali Snack
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 text-sm text-slate-600 dark:text-slate-300">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Tekstur & Konsistensi</strong>
+            Puree saring kental. Saat sendok dimiringkan tidak mudah tumpah.
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Porsi Setiap Makan</strong>
+            Mulai dari 2-3 sendok makan dewasa, tingkatkan bertahap hingga 1/2 mangkuk (125 ml).
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Kebutuhan Energi</strong>
+            ASI masih menyumbang ~70% dari total kebutuhan kalori harian bayi.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahap 2: 9-11 Bulan -->
+      <div class="card-playful p-6 sm:p-8 border-l-8 border-l-brand-teal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-12 h-12 rounded-2xl bg-brand-teal-light flex items-center justify-center text-2xl">🥕</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+                Fase Transisi: Usia 9 - 11 Bulan
+              </h2>
+              <p class="text-xs text-brand-teal font-semibold">Tekstur: Cincang Halus / Cincang Kasar (Minced/Chopped)</p>
+            </div>
+          </div>
+          <span class="badge-tag bg-brand-teal-light text-brand-teal-dark self-start sm:self-auto">
+            3-4 Kali Makan Utama + 1-2 Kali Snack
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 text-sm text-slate-600 dark:text-slate-300">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Tekstur & Konsistensi</strong>
+            Makanan yang dicincang halus atau kasar. Mulai perkenalkan finger food lunak.
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Porsi Setiap Makan</strong>
+            1/2 mangkuk berukuran 250 ml (sekitar 125 ml) per porsi makan.
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Kebutuhan Energi</strong>
+            ASI menyumbang ~50% kebutuhan energi harian bayi.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tahap 3: 12-24 Bulan -->
+      <div class="card-playful p-6 sm:p-8 border-l-8 border-l-brand-purple">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-12 h-12 rounded-2xl bg-brand-purple-light flex items-center justify-center text-2xl">🍲</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+                Fase Mandiri: Usia 12 - 24 Bulan
+              </h2>
+              <p class="text-xs text-brand-purple font-semibold">Tekstur: Makanan Meja Keluarga (Family Foods)</p>
+            </div>
+          </div>
+          <span class="badge-tag bg-brand-purple-light text-brand-purple-dark self-start sm:self-auto">
+            3 Kali Makan Utama + 2 Kali Snack Sehat
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 text-sm text-slate-600 dark:text-slate-300">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Tekstur & Konsistensi</strong>
+            Sama seperti menu orang dewasa, dipotong kecil bila perlu.
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Porsi Setiap Makan</strong>
+            3/4 hingga 1 mangkuk penuh ukuran 250 ml.
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800">
+            <strong class="block text-slate-900 dark:text-white mb-1">Kebutuhan Energi</strong>
+            MPASI menyumbang ~70% dari seluruh asupan nutrisi harian anak.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Feeding Rules Box -->
+    <div class="bg-gradient-to-r from-brand-yellow-light/60 to-brand-orange-light/50 dark:from-slate-900 dark:to-slate-800 p-8 sm:p-10 rounded-4xl border-2 border-brand-yellow shadow-md mb-16">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-3xl block mb-2">⭐</span>
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
+          3 Aturan Emas Makan Bayi (Feeding Rules)
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Kunci utama mencegah anak GTM (Gerakan Tutup Mulut) dan picky eater di kemudian hari:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl shadow-sm space-y-2">
+          <span class="text-2xl">⏰</span>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">1. Jadwal Teratur</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Makan maksimal 30 menit. Beri jeda 2 jam sebelum waktu makan tanpa susu atau cemilan agar rasa lapar alami muncul.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl shadow-sm space-y-2">
+          <span class="text-2xl">📵</span>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">2. Lingkungan Netral</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Tidak ada distraksi: matikan TV, gadget, dan hindari makan sambil digendong keliling kompleks. Duduk di kursi makan (high chair).
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-5 rounded-3xl shadow-sm space-y-2">
+          <span class="text-2xl">💖</span>
+          <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">3. Prosedur Suportif</h3>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Jangan paksa atau marah saat anak menolak. Tawarkan makanan secara berkala dan berikan apresiasi saat anak mencoba suapan baru.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center p-8 sm:p-12 rounded-4xl bg-gradient-to-r from-brand-orange to-brand-coral text-white shadow-xl">
+      <h3 class="text-2xl sm:text-3xl font-display font-bold mb-3">
+        Sudah Paham Tahapannya? Waktunya Mencoba Resep!
+      </h3>
+      <p class="text-white/90 text-sm sm:text-base max-w-xl mx-auto mb-6">
+        Koleksi menu lezat kami siap membantu Bunda menyajikan hidangan MPASI terbaik setiap hari.
+      </p>
+      <a
+        href="/blog"
+        class="btn-playful bg-white text-brand-orange-dark font-bold py-3.5 px-8 shadow-lg hover:bg-brand-cream-50"
+      >
+        <span>Yuk, Siapkan MPASI Sehat!</span>
+        <span class="ml-2">🥣</span>
+      </a>
+    </div>
+
+  </div>
+</Layout>

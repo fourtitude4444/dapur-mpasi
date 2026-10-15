@@ -1,0 +1,43 @@
+---
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="py-3 px-4 rounded-2xl bg-brand-cream-100/80 dark:bg-slate-900/80 backdrop-blur-sm border border-brand-orange-light/30 dark:border-slate-800 text-sm mb-6 inline-flex max-w-full overflow-x-auto">
+  <ol class="flex items-center space-x-2 text-slate-600 dark:text-slate-300">
+    <li class="inline-flex items-center">
+      <a href="/" class="inline-flex items-center font-display font-medium text-slate-700 dark:text-slate-200 hover:text-brand-orange transition-colors">
+        <span class="mr-1.5 text-base">🏠</span>
+        <span>Beranda</span>
+      </a>
+    </li>
+
+    {items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      return (
+        <li class="inline-flex items-center">
+          <svg class="w-4 h-4 text-brand-orange/60 mx-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+          </svg>
+          {isLast ? (
+            <span class="font-display font-semibold text-brand-orange dark:text-brand-orange-light truncate max-w-[200px] sm:max-w-md" aria-current="page">
+              {item.name}
+            </span>
+          ) : (
+            <a href={item.url} class="font-display font-medium hover:text-brand-orange transition-colors">
+              {item.name}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
