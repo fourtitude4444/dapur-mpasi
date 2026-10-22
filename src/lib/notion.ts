@@ -361,13 +361,25 @@ function getProp(props: any, name: string): any {
   return key ? props[key] : undefined;
 }
 
+// Cache in-memory untuk efisiensi request dan mempercepat build Astro
+let cachedPosts: BlogPost[] | null = null;
+let lastCacheTime = 0;
+const CACHE_DURATION_MS = 30 * 1000; // 30 detik
+
 /**
  * Mengambil semua artikel yang berstatus 'Published' dari Notion Database
  */
 export async function getBlogPosts(): Promise<BlogPost[]> {
+  // Gunakan cache jika masih valid
+  if (cachedPosts && Date.now() - lastCacheTime < CACHE_DURATION_MS) {
+    return cachedPosts;
+  }
+
   // Jika token atau database ID belum diatur, gunakan mock data berkualitas tinggi
   if (!notionToken || !databaseId) {
     console.info('ℹ️ [DAPUR MPASI] NOTION_TOKEN atau NOTION_DATABASE_ID belum diatur di .env. Menggunakan database lokal preview.');
+    cachedPosts = MOCK_BLOG_POSTS;
+    lastCacheTime = Date.now();
     return MOCK_BLOG_POSTS;
   }
 
@@ -378,6 +390,8 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 
     if (!response.results || response.results.length === 0) {
       console.warn('⚠️ [DAPUR MPASI] Database Notion masih kosong. Menampilkan resep contoh.');
+      cachedPosts = MOCK_BLOG_POSTS;
+      lastCacheTime = Date.now();
       return MOCK_BLOG_POSTS;
     }
 
@@ -442,10 +456,15 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
       (p) => !p.status || p.status.toLowerCase() === 'published'
     );
 
-    return publishedPosts.length > 0 ? publishedPosts : posts;
+    const finalPosts = publishedPosts.length > 0 ? publishedPosts : posts;
+    cachedPosts = finalPosts;
+    lastCacheTime = Date.now();
+    return finalPosts;
   } catch (error) {
     console.error('❌ [DAPUR MPASI] Error saat mengambil data dari Notion API:', error);
     // Fallback ke mock posts agar website tidak crash jika koneksi ke Notion terputus
+    cachedPosts = MOCK_BLOG_POSTS;
+    lastCacheTime = Date.now();
     return MOCK_BLOG_POSTS;
   }
 }
