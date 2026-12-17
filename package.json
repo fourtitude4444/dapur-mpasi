@@ -10,7 +10,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "3.2.1",
     "@astrojs/tailwind": "^5.1.5",
     "@notionhq/client": "^2.2.15",
     "astro": "^4.16.18",
